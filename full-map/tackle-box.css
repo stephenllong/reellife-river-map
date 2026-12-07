@@ -30,3 +30,4 @@
 #riverRunPanel label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:bold}
 #riverRunScale:not(:empty){padding-top:9px;border-top:5px solid;border-image:linear-gradient(90deg,#3182bd,#29b6b4,#f2d264,#ef963b,#d84438) 1}
 .riverRunActive .leaflet-marker-pane,.riverRunActive .leaflet-heatmap-layer{display:none!important}
+#locateMatchingBeats{align-self:flex-start;display:block;margin:5px 0;padding:8px 13px;min-height:44px;border:1px solid #517863;border-radius:8px;background:white;color:#214f40;font:600 14px system-ui;pointer-events:auto}

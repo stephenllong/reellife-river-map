@@ -74,6 +74,30 @@
     tray.hidden = false; toggle.setAttribute('aria-expanded','true'); menu.querySelector('button').focus();
   };
   const chip = byId('activeFilterChip');
+  const locate = document.createElement('button');
+  locate.type = 'button'; locate.id = 'locateMatchingBeats'; locate.hidden = true;
+  locate.textContent = 'Show matching beats';
+  toggle.parentElement.after(locate);
+  function matchingBounds() {
+    if (window.riverRunBounds) return window.riverRunBounds();
+    return latestBeatRows.map(row => L.latLngBounds([row.lat, row.lon], [row.lat, row.lon]));
+  }
+  function updateLocate() {
+    const bounds = matchingBounds();
+    locate.hidden = !bounds.length || bounds.some(b => mapInstance.getBounds().intersects(b));
+  }
+  document.addEventListener('namsen:filters-applied', () => {
+    mapInstance.off('moveend', updateLocate).on('moveend', updateLocate);
+    updateLocate();
+  });
+  document.addEventListener('namsen:river-view', updateLocate);
+  locate.onclick = () => {
+    const matches = matchingBounds();
+    if (!matches.length) return;
+    if (!tray.hidden) close();
+    const extent = matches.reduce((all, bounds) => all.extend(bounds), L.latLngBounds([]));
+    mapInstance.fitBounds(extent, {padding:[32,32], maxZoom:15});
+  };
   function updateFilterChip() {
     const active = [];
     for (const [id, label] of [['beatSelect','beats'],['yearSelect','years'],['monthSelect','months'],['fishTypeSelect','species'],['equipmentSelect','methods']]) {
