@@ -101,6 +101,15 @@ def build(directory=None, refresh=False):
     write_rows(out / "catch_data.js", "CATCH_DATA", rows)
     write_rows(out / "beat_labels.js", "BEAT_LABELS", labels)
     shutil.copytree(ROOT / "full-map", out, dirs_exist_ok=True)
+    # Keep the standalone map address stable and give the site root its landing page.
+    (out / "index.html").replace(out / "namsen.html")
+    shutil.copytree(ROOT / "site", out, dirs_exist_ok=True)
+    home = out / "index.html"
+    content = home.read_text(encoding="utf-8")
+    years = {r["Year"] for r in rows if r.get("Year")}
+    for key, value in (("BEATS", len(labels)), ("CATCHES", len(rows)), ("YEARS", len(years))):
+        content = content.replace("{{" + key + "}}", f"{value:,}")
+    home.write_text(content, encoding="utf-8")
     print(f"Full beat map: {len(rows):,} catches across {len(labels)} beats.")
 
 
