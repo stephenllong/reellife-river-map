@@ -2910,12 +2910,18 @@
 <div id="securityPerfNote">Optimised mobile mode</div>
 <div id="copyright">© Stephen Long 2025 – All Rights Reserved</div>
 
-<div id="sidebar">
-  <div id="closeSidebar" onclick="closeSidebar()">Close ×</div>
-  <div class="clear"></div>
-  <div id="sidebarContent"></div>
-</div>
-
+<link rel="stylesheet" href="beat-detail.css">
+<dialog id="beatDetail" aria-labelledby="beatTitle">
+ <div id="sidebarContent" class="beatWrap">
+  <header class="beatNav"><strong>ReelLife / Namsen</strong><button id="beatClose" autofocus>Back to map ×</button></header>
+  <h1 id="beatTitle"></h1><p id="beatTotals"></p>
+  <details id="beatInsights"><summary>Beat insights and fishing planner</summary><div id="beatInsightBody"></div></details>
+  <div class="beatActions"><div><h2>Catch register</h2><p>Current map filters · Heaviest first</p></div><button id="beatCsv">Download CSV</button><button id="beatPdf">Download PDF</button></div>
+  <p id="exportStatus" role="status"></p><div id="beatRows"></div>
+  <nav class="beatPages" aria-label="Catch pages"><button id="beatPrev">Previous</button><span id="beatPage" aria-live="polite"></span><button id="beatNext">Next</button></nav>
+ </div>
+</dialog>
+<script src="beat-detail.js"></script>
 <script src="catch_data.js"></script>
 <script src="beat_labels.js"></script>
 <script>
@@ -4374,41 +4380,9 @@ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSidebar();
 
   function openSidebar(beatName){
     const rows = (latestFiltered||[]).filter(d=>d.beat_name===beatName).sort((a,b)=>(b.weight||0)-(a.weight||0));
-    const totalWeight = rows.reduce((a,b)=>a+(b.weight||0),0);
-
-    // Try find first image link for beat
-    const firstImg = (rows.find(r => getImageLink(r)) ? getImageLink(rows.find(r => getImageLink(r))) : '');
-    const imageLinkHTML = firstImg ? `<a href='${firstImg}' target='_blank' style='float:right; text-decoration:none; font-weight:600;'>📷 Image</a>` : '';
-
-    let html = `<div id='sidebarHeader'><h4 style="display:inline-block; margin-right:8px;">${beatName}</h4>
-                <span style='color:#666;font-size:12px'>${rows.length} catches · ${totalWeight.toFixed(1)} kg total</span> <span class='confBadge ${confidenceClass(rows.length)}'>${confidenceText(rows.length)}</span>
-                ${imageLinkHTML}
-                ${buildSidebarBeatInsightHTML(beatName, rows)}
-                ${buildFishingPlannerHTML(beatName)}
-                </div>
-                <hr style='margin:6px 0'>`;
-    if(rows.length===0){
-      html += "<div>No catches for current filter.</div>";
-    } else {
-      rows.forEach((c,i)=>{
-        const w = (c.weight!=null)? `${c.weight} kg` : '–';
-        const Lg = (c.length!=null)? `${c.length} cm` : '–';
-        const ft = c.__fish || englishName(c.fish_type);
-        const eq = c.__equipment || englishName(c.equipment);
-        const boat = (c.boat!=null)? ( (String(c.boat)=='1')?'Boat: Yes':'Boat: No') : '';
-        const meta = [ft, eq, boat].filter(Boolean).join(', ');
-        html += `<div class='catchRow'>
-                  ${catchMediaHTML(c)}
-                  ${tagIconHTMLFromString(c.catch_weather_tags)}<b class='rank'>#${i+1}</b>
-                  <b>${w}</b> — ${Lg}<br>
-                  ${c.date||''}${meta? ' · '+meta: ''}
-                 </div>`;
-      });
-    }
-    document.getElementById('sidebarContent').innerHTML = html;
-    document.getElementById('sidebar').classList.add('show');
+    BeatDetail.open(beatName, rows);
   }
-  function closeSidebar(){ document.getElementById('sidebar').classList.remove('show'); }
+  function closeSidebar(){ document.getElementById('beatDetail').close(); }
 
   window.onload = initMap;
 
