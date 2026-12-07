@@ -2915,6 +2915,7 @@
 <section id="riverRunPanel"><label><input id="riverRunToggle" type="checkbox"> Follow the river channel</label>
 <p>Colour shows the selected catch metric near mapped main-river beats. Gaps indicate no matching reach or catches. Tap a coloured stretch to open its beat.</p>
 <p id="riverRunScale" aria-live="polite"></p><small>Centreline © NVE · ELVIS. Reach boundaries are approximate.</small></section>
+<div id="riverYearControl" hidden><label for="riverYear">River-run season</label><output id="riverYearLabel" for="riverYear">All years</output><input id="riverYear" type="range" min="0" max="0" step="1" value="0"></div>
 <script defer src="namsen-centreline.js"></script>
 <script defer src="river-run.js"></script>
 <script defer src="tackle-box.js"></script>
@@ -4389,9 +4390,9 @@ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSidebar();
     }
   }
 
-  function openSidebar(beatName){
-    const rows = (latestFiltered||[]).filter(d=>d.beat_name===beatName).sort((a,b)=>(b.weight||0)-(a.weight||0));
-    BeatDetail.open(beatName, rows);
+  function openSidebar(beatName, year){
+    const rows = (latestFiltered||[]).filter(d=>d.beat_name===beatName && (!year || Number(d.Year)===year)).sort((a,b)=>(b.weight||0)-(a.weight||0));
+    BeatDetail.open(beatName, rows, year);
   }
   function closeSidebar(){ document.getElementById('beatDetail').close(); }
 

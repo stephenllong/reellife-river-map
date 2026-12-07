@@ -116,11 +116,11 @@ const BeatDetail = (() => {
   el('beatPrev').onclick = () => changePage(-1);
   el('beatNext').onclick = () => changePage(1);
   el('beatClose').onclick = () => el('beatDetail').close();
-  return {open(name, filtered) {
+  return {open(name, filtered, year) {
     beat = name; rows = filtered.slice(); page = 0; el('beatSort').value = 'weight';
     el('beatTitle').textContent = name;
     const kg = rows.reduce((sum,c) => sum + (Number(c.weight) || 0), 0);
-    el('beatTotals').textContent = rows.length + ' catches · ' + kg.toFixed(1) + ' kg total' + (rows[0]?.weight != null ? ' · Largest ' + rows[0].weight + ' kg' : '');
+    el('beatTotals').textContent = (year ? year + ' · ' : '') + rows.length + ' catches · ' + kg.toFixed(1) + ' kg total' + (rows[0]?.weight != null ? ' · Largest ' + rows[0].weight + ' kg' : '');
     el('beatInsights').open = false;
     el('beatInsightBody').innerHTML = buildSidebarBeatInsightHTML(name, rows) + buildFishingPlannerHTML(name);
     el('beatCsv').disabled = el('beatPdf').disabled = !rows.length; el('exportStatus').textContent = '';

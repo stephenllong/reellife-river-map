@@ -31,3 +31,8 @@
 #riverRunScale:not(:empty){padding-top:9px;border-top:5px solid;border-image:linear-gradient(90deg,#3182bd,#29b6b4,#f2d264,#ef963b,#d84438) 1}
 .riverRunActive .leaflet-marker-pane,.riverRunActive .leaflet-heatmap-layer{display:none!important}
 #locateMatchingBeats{align-self:flex-start;display:block;margin:5px 0;padding:8px 13px;min-height:44px;border:1px solid #517863;border-radius:8px;background:white;color:#214f40;font:600 14px system-ui;pointer-events:auto}
+#riverYearControl{display:grid;grid-template-columns:1fr auto;gap:0 8px;box-sizing:border-box;width:min(310px,100%);margin:4px 0;padding:5px 12px;background:#fffdf1;border:1px solid #758e78;border-radius:8px;pointer-events:auto;color:#214f40;font:600 14px system-ui}
+#riverYearControl[hidden]{display:none}
+#riverYearLabel{color:#213d31;font-weight:700}
+#riverYear{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:#245c46}
+#tackleBox:has(#riverYearControl:not([hidden])) #tackleTray{max-height:calc(100dvh - 205px)}
