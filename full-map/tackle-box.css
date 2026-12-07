@@ -27,3 +27,6 @@
 #tackleBox #tackleContent #filterBody{max-height:none!important;overflow:visible!important}
 .tackleBar{display:flex;align-items:center;gap:6px;max-width:100%;pointer-events:auto}
 #activeFilterChip{max-width:min(43vw,280px);min-height:44px;padding:0 10px;border:1px solid #758e78;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fffdf1;color:#214c3d;font:600 14px system-ui}
+#riverRunPanel label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:bold}
+#riverRunScale:not(:empty){padding-top:9px;border-top:5px solid;border-image:linear-gradient(90deg,#3182bd,#29b6b4,#f2d264,#ef963b,#d84438) 1}
+.riverRunActive .leaflet-marker-pane,.riverRunActive .leaflet-heatmap-layer{display:none!important}

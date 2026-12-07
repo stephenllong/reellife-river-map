@@ -2912,6 +2912,11 @@
 
 <link rel="stylesheet" href="beat-detail.css">
 <link rel="stylesheet" href="tackle-box.css">
+<section id="riverRunPanel"><label><input id="riverRunToggle" type="checkbox"> Follow the river channel</label>
+<p>Colour shows the selected catch metric near mapped main-river beats. Gaps indicate no matching reach or catches. Tap a coloured stretch to open its beat.</p>
+<p id="riverRunScale" aria-live="polite"></p><small>Centreline © NVE · ELVIS. Reach boundaries are approximate.</small></section>
+<script defer src="namsen-centreline.js"></script>
+<script defer src="river-run.js"></script>
 <script defer src="tackle-box.js"></script>
 <dialog id="beatDetail" aria-labelledby="beatTitle">
  <div id="sidebarContent" class="beatWrap">

@@ -9,7 +9,8 @@
     ['Compare', 'River summary', ['kpiBar']],
     ['Season', 'Season health', ['seasonHealthPanel'], 'health'],
     ['Season', 'Beat season flow', ['selectedBeatChartPanel']],
-    ['Map', 'Marker and heatmap guide', ['markerLegend', 'legend']]
+    ['Map', 'Marker and heatmap guide', ['markerLegend', 'legend']],
+    ['Map', 'River-run heatmap', ['riverRunPanel']]
   ];
   const narrow = matchMedia('(max-width: 768px)');
   const box = document.createElement('aside');
