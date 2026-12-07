@@ -4152,6 +4152,7 @@ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSidebar();
     }, speed);
   }
 
+  let initialExtentSet = false;
   function applyFilters(){
     const beatsSel = getMultiValues('beatSelect');
     const yearsSel = getMultiValues('yearSelect');
@@ -4375,7 +4376,9 @@ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSidebar();
     const Lb=document.getElementById('legendLow'), Hb=document.getElementById('legendHigh');
     if(Lb) Lb.textContent = `Low (${(low||0).toFixed(1)})`; if(Hb) Hb.textContent = `High (${(high||0).toFixed(1)})`;
 
-    if(filtered.length){
+    // Fit once on entry. Explicit Reset View still recentres the river.
+    if(filtered.length && !initialExtentSet){
+      initialExtentSet = true;
       mapInstance.fitBounds(L.latLngBounds(beatRows.map(f=>[f.lat,f.lon])), {padding:[50,50]});
     }
   }
