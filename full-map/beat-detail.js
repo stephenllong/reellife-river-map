@@ -94,7 +94,7 @@ const BeatDetail = (() => {
       await pdfReady;
       const doc = new window.jspdf.jsPDF({orientation:'landscape', compress:true});
       doc.setFontSize(18); doc.text('Namsen / ' + beat, 14, 18);
-      doc.setFontSize(10); doc.text(el('beatTotals').textContent + ' | Heaviest first', 14, 26);
+      doc.setFontSize(10); doc.text(el('beatTotals').textContent + ' | ' + el('beatSort').selectedOptions[0].textContent, 14, 26);
       doc.autoTable({startY:32, head:[columns], body:rows.map(values), styles:{fontSize:9}, headStyles:{fillColor:[27,77,65]}, margin:{bottom:16}});
       const pages = doc.getNumberOfPages();
       for(let n=1;n<=pages;n++){ doc.setPage(n); doc.setFontSize(9); doc.text('ReelLife  /  '+beat+'  /  '+n+' of '+pages,14,203); }
@@ -102,17 +102,28 @@ const BeatDetail = (() => {
     } catch { el('exportStatus').textContent = 'Could not create the PDF. Try again or download the CSV.'; }
     finally { button.disabled = !rows.length; }
   };
+  function sortRows() {
+    const byDate = el('beatSort').value === 'date';
+    rows.sort((a, b) => {
+      const weight = (Number(b.weight) || 0) - (Number(a.weight) || 0);
+      const date = String(b.date || '').localeCompare(String(a.date || ''));
+      return byDate ? date || weight : weight || date;
+    });
+    page = 0;
+    draw();
+  }
+  el('beatSort').onchange = sortRows;
   el('beatPrev').onclick = () => changePage(-1);
   el('beatNext').onclick = () => changePage(1);
   el('beatClose').onclick = () => el('beatDetail').close();
   return {open(name, filtered) {
-    beat = name; rows = filtered; page = 0;
+    beat = name; rows = filtered.slice(); page = 0; el('beatSort').value = 'weight';
     el('beatTitle').textContent = name;
     const kg = rows.reduce((sum,c) => sum + (Number(c.weight) || 0), 0);
     el('beatTotals').textContent = rows.length + ' catches · ' + kg.toFixed(1) + ' kg total' + (rows[0]?.weight != null ? ' · Largest ' + rows[0].weight + ' kg' : '');
     el('beatInsights').open = false;
     el('beatInsightBody').innerHTML = buildSidebarBeatInsightHTML(name, rows) + buildFishingPlannerHTML(name);
     el('beatCsv').disabled = el('beatPdf').disabled = !rows.length; el('exportStatus').textContent = '';
-    draw(); el('beatDetail').showModal(); el('beatDetail').scrollTop = 0;
+    sortRows(); el('beatDetail').showModal(); el('beatDetail').scrollTop = 0;
   }};
 })();
