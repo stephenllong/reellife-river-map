@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+*.xlsx
+catch_data.js
+.env
