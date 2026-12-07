@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Run the repository-connected Namsen Amplify Hosting build on a schedule.
+Parameters:
+  AppId:
+    Type: String
+    AllowedPattern: 'd[a-z0-9]+'
+  Branch:
+    Type: String
+    Default: main
+    AllowedPattern: '[a-zA-Z0-9_./-]+'
+  CronExpression:
+    Type: String
+    Default: 'cron(15 6 * * ? *)'
+Resources:
+  ScheduleGroup:
+    Type: AWS::Scheduler::ScheduleGroup
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnEquals:
+                aws:SourceArn: !GetAtt ScheduleGroup.Arn
+      Policies:
+        - PolicyName: StartRiverMapBuild
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: amplify:StartJob
+                Resource: !Sub 'arn:${AWS::Partition}:amplify:${AWS::Region}:${AWS::AccountId}:apps/${AppId}/branches/${Branch}/jobs/*'
+  RefreshSchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      GroupName: !Ref ScheduleGroup
+      ScheduleExpression: !Ref CronExpression
+      ScheduleExpressionTimezone: Europe/Oslo
+      FlexibleTimeWindow:
+        Mode: 'OFF'
+      Target:
+        Arn: !Sub 'arn:${AWS::Partition}:scheduler:::aws-sdk:amplify:startJob'
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: !Sub '{"AppId":"${AppId}","BranchName":"${Branch}","JobType":"RELEASE"}'
+        RetryPolicy:
+          MaximumRetryAttempts: 2
+          MaximumEventAgeInSeconds: 900
+Outputs:
+  ScheduleName:
+    Value: !Ref RefreshSchedule
