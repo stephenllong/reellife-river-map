@@ -39,7 +39,7 @@ def fetch_page(year, page):
             time.sleep(delay)
 
 
-def collect_year(year, beats, fetch=fetch_page, pause=0.25):
+def collect_year(year, beats, fetch=fetch_page, pause=0.25, on_catch=None):
     counts, unmapped = Counter(), Counter()
     seen = set()
     latest = None
@@ -72,6 +72,8 @@ def collect_year(year, beats, fetch=fetch_page, pause=0.25):
                 unmapped[beat_id] += 1
                 continue
             species = (row["fish_type"] or {}).get("name") or "Unknown"
+            if on_catch is not None:
+                on_catch(row, beats[beat_id])
             counts[beats[beat_id], year, species] += 1
             latest = max(latest, day) if latest else day
         if page == last:
