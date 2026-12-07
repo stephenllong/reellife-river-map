@@ -16,7 +16,7 @@
   box.id = 'tackleBox';
   box.setAttribute('aria-label', 'Map tools');
   box.innerHTML = `
-    <button type="button" id="tackleToggle" aria-controls="tackleTray" aria-expanded="false"><i aria-hidden="true"></i>Tackle box</button>
+    <div class="tackleBar"><button type="button" id="tackleToggle" aria-controls="tackleTray" aria-expanded="false"><i aria-hidden="true"></i>Tackle box</button><button type="button" id="activeFilterChip" hidden></button></div>
     <section id="tackleTray" hidden aria-labelledby="tackleTitle">
       <header><button type="button" id="tackleBack" aria-label="All tackle box tools">← Tools</button><h2 id="tackleTitle">Tackle box</h2><button type="button" id="tackleClose" aria-label="Close tackle box">×</button></header>
       <div id="tackleMenu"></div><div id="tackleContent" hidden></div>
@@ -71,6 +71,28 @@
   toggle.onclick = () => {
     if (!tray.hidden) return close();
     tray.hidden = false; toggle.setAttribute('aria-expanded','true'); menu.querySelector('button').focus();
+  };
+  const chip = byId('activeFilterChip');
+  function updateFilterChip() {
+    const active = [];
+    for (const [id, label] of [['beatSelect','beats'],['yearSelect','years'],['monthSelect','months'],['fishTypeSelect','species'],['equipmentSelect','methods']]) {
+      const opts = Array.from(byId(id).selectedOptions);
+      if (opts.length && !opts.some(o => o.value === 'ALL')) active.push(opts.length === 1 ? opts[0].textContent.trim() : opts.length + ' ' + label);
+    }
+    const boat = byId('boatSelect').value;
+    if (boat && boat !== 'ALL') active.push(boat === 'Yes' ? 'Boat' : 'No boat');
+    for (const [id,label] of [['minWeight','Min kg'],['maxWeight','Max kg'],['minFlow','Min m³/s'],['maxFlow','Max m³/s']]) {
+      if (byId(id).value !== '') active.push(label + ' ' + byId(id).value);
+    }
+    chip.hidden = !active.length;
+    chip.title = active.join(' · ');
+    chip.setAttribute('aria-label', 'Edit filters: ' + chip.title);
+    chip.textContent = active.slice(0,2).join(' · ') + (active.length > 2 ? ' +' + (active.length - 2) : '');
+  }
+  document.addEventListener('namsen:filters-applied', updateFilterChip);
+  chip.onclick = () => {
+    if (tray.hidden) toggle.click(); else resetTool();
+    menu.querySelector('button').click();
   };
   back.onclick = () => { resetTool(); previousButton.focus(); };
   byId('tackleClose').onclick = close;

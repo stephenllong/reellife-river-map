@@ -25,3 +25,5 @@
 @media(max-width:768px){#tackleBox{left:8px;right:8px;bottom:max(24px,env(safe-area-inset-bottom));top:auto;display:flex;flex-direction:column-reverse;align-items:flex-start;pointer-events:none}#tackleToggle,#tackleTray{pointer-events:auto}#tackleTray,#tackleTray.wide{width:100%;margin:0 0 7px;max-height:calc(100dvh - 100px)}}
 .tackleReady #securityPerfNote,#tackleContent #toggleFilter{display:none!important}
 #tackleBox #tackleContent #filterBody{max-height:none!important;overflow:visible!important}
+.tackleBar{display:flex;align-items:center;gap:6px;max-width:100%;pointer-events:auto}
+#activeFilterChip{max-width:min(43vw,280px);min-height:44px;padding:0 10px;border:1px solid #758e78;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fffdf1;color:#214c3d;font:600 14px system-ui}

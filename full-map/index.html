@@ -4197,6 +4197,7 @@ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSidebar();
     });
 
     latestBeatRows = beatRows;
+    document.dispatchEvent(new Event('namsen:filters-applied'));
     const values = beatRows.map(r => metricValue(r, heatMetric));
     const scaler = scaleIntensity(values);
     heatGroup.clearLayers(); beatGroup.clearLayers();
