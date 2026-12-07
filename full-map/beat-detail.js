@@ -8,6 +8,34 @@ const BeatDetail = (() => {
     return [index + 1, c.date, c.__fish || englishName(c.fish_type), c.weight, c.length,
       c.__equipment || englishName(c.equipment), boatLabel(c.boat), c.catch_weather_tags].map(v => v ?? '');
   }
+  const viewer = document.createElement('dialog');
+  viewer.id = 'catchPhotoViewer';
+  viewer.setAttribute('aria-labelledby', 'catchPhotoCaption');
+  viewer.innerHTML = '<button type="button" autofocus>Close photo ×</button><img alt=""><p id="catchPhotoCaption"></p>';
+  document.body.append(viewer);
+  viewer.querySelector('button').onclick = () => viewer.close();
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'Escape') event.stopPropagation();
+  });
+  viewer.addEventListener('close', () => viewer.querySelector('img').removeAttribute('src'));
+  function addThumbnail(item, url, caption) {
+    if (!/^https?:\/\//i.test(url || '')) return;
+    const button = document.createElement('button');
+    button.className = 'catchThumbnail';
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Enlarge photo: ' + caption);
+    const thumb = new Image();
+    thumb.alt = ''; thumb.loading = 'lazy'; thumb.decoding = 'async';
+    thumb.onerror = () => button.remove();
+    thumb.src = url;
+    button.append(thumb); item.append(button);
+    button.onclick = () => {
+      const photo = viewer.querySelector('img');
+      photo.alt = caption; photo.src = url;
+      viewer.querySelector('p').textContent = caption;
+      viewer.showModal();
+    };
+  }
   function draw() {
     const list = el('beatRows');
     list.replaceChildren();
@@ -22,10 +50,12 @@ const BeatDetail = (() => {
       const meta = document.createElement('p');
       meta.textContent = [date, length !== '' && length + ' cm', gear, boat && 'Boat: ' + boat, weather].filter(Boolean).join(' · ');
       item.append(title, size, meta);
-      for (const [caption, url] of [['Photo', getImageLink(catchRow)], ['Source', getCatchLink(catchRow)]]) {
-        if (!/^https?:\/\//i.test(url || '')) continue;
+      addThumbnail(item, getImageLink(catchRow), [beat, date, fish, weight !== '' && weight + ' kg'].filter(Boolean).join(' · '));
+      const url = getCatchLink(catchRow);
+      if (/^https?:\/\//i.test(url || '')) {
+
         const link = document.createElement('a');
-        link.textContent = caption; link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.textContent = 'Source'; link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
         item.append(link);
       }
       list.append(item);
