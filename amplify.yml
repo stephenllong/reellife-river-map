@@ -3,7 +3,7 @@ frontend:
   phases:
     build:
       commands:
-        - python3 build.py --refresh
+        - python3 full_map.py --refresh
   artifacts:
     baseDirectory: dist
     files:

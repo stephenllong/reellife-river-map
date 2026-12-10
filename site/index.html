@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namsen River Guide &amp; Beat Map | ReelLife</title>
+<meta name="description" content="Explore the River Namsen beat by beat. Compare reported catches, follow the season and download a catch report for your stretch of river.">
+<script>
+const query = new URLSearchParams(location.search);
+if (['beatSelect','yearSelect','monthSelect','fishTypeSelect','equipmentSelect','boatSelect','heatMetric','minWeight','maxWeight','minFlow','maxFlow'].some(key=>query.has(key))) location.replace('namsen.html'+location.search+location.hash);
+</script>
+<link rel="stylesheet" href="river.css"></head><body>
+<header><a class="brand" href="./">ReelLife</a><nav aria-label="Main navigation"><a href="#guide">Field guide</a><a href="namsen.html">Beat map ↗</a></nav></header>
+<main><section class="hero"><div><p class="kicker">NORWAY &nbsp; / &nbsp; TRØNDELAG</p><h1>Fishing the<br><em>Namsen.</em></h1><p>Find your stretch of river. Explore reported catches by beat, compare seasons and see when the heavier fish came through.</p><a class="primary" href="namsen.html">Explore the beat map <span>→</span></a></div></section>
+<div class="stats"><div><strong>{{BEATS}}</strong>Mapped beats</div><div><strong>{{CATCHES}}</strong>Reported catches</div><div><strong>{{YEARS}}</strong>Seasons in the register</div></div>
+<section id="guide"><p class="kicker">ON THE WATER</p><h2>A field guide to the map</h2><div class="cards">
+<article><h3>Find a beat</h3><p>Start with a named marker. Open the beat to see its heaviest catches, page through the register or download a report.</p></article>
+<article><h3>Compare like with like</h3><p>Choose a month, species or method in Filters and apply your selection. Switch the heatmap between catch count and weight to see how the rankings change.</p></article>
+<article><h3>Read the season</h3><p>Open Season Health to compare catches by week. Use the Trophy Board for individual fish and the Best Beat Finder to explore past catches in similar conditions.</p></article></div></section>
+<section class="notes"><h2>What the records tell you</h2><p>Catch totals reflect reported fish. Fishing effort and reporting can vary between beats and seasons. A high count alone tells you little about your chance of a catch on a particular day.</p><a href="namsen.html">Open the Namsen map →</a></section></main>
+<footer><strong>ReelLife</strong><a href="https://reellife.no/">Fishing, data and life on the water ↗</a></footer></body></html>
